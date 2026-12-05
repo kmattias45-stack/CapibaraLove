@@ -1,0 +1,1301 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solo para vos</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff0f3;
+    background-image: radial-gradient(#e6b4c0 1px, transparent 1px);
+    background-size: 25px 25px;
+    color: #965568;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.slide {
+    display: none;
+    min-height: 100dvh;
+    padding: 30px;
+}
+
+.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: aparecer .7s ease;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    font-style: italic;
+    font-weight: normal;
+}
+
+p {
+    max-width: 600px;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+button {
+    background: #cb8096;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 30px;
+    font-family: inherit;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #0001;
+}
+
+button:hover {
+    background: #b86a81;
+}
+
+input {
+    width: 200px;
+    border: 2px solid #e9adbf;
+    background: white;
+    border-radius: 18px;
+    padding: 15px;
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 8px;
+    color: #965568;
+    outline: none;
+}
+
+.album {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.foto {
+    background: #fffdf7;
+    padding: 12px 12px 35px;
+    width: clamp(135px, 35vw, 260px);
+    box-shadow: 3px 7px 18px #0002;
+    transform: rotate(-5deg);
+}
+
+.foto:nth-child(2) {
+    transform: rotate(5deg);
+    margin-top: 25px;
+}
+
+.foto img, .placeholder {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+}
+
+.placeholder {
+    background: #efd3d7;
+    display: grid;
+    place-items: center;
+}
+
+canvas {
+    max-width: 100%;
+    background: #fffaf6;
+    border: 2px dashed #d19aa8;
+    border-radius: 20px;
+    touch-action: none;
+}
+
+.capibara {
+    animation: flotar 3s ease-in-out infinite;
+}
+
+.progreso {
+    letter-spacing: 10px;
+    font-size: 20px;
+    margin: 20px;
+}
+
+.confetti {
+    position: fixed;
+    top: -25px;
+    pointer-events: none;
+    animation: caer 4s linear forwards;
+}
+
+@keyframes aparecer {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes flotar {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-8px);}
+}
+
+@keyframes caer {
+    to {transform: translateY(110vh) rotate(720deg);}
+}
+.capy-foto-wrap{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin: 12px 0 24px 0;
+}
+
+.capy-foto{
+    position:relative;
+    background:#fffdf9;
+    padding:12px 12px 22px 12px;
+    border-radius:22px;
+    box-shadow:0 12px 26px #00000018;
+    transform:rotate(-3deg);
+    max-width:260px;
+}
+
+.capy-foto img{
+    width:100%;
+    max-width:230px;
+    display:block;
+    border-radius:18px;
+    object-fit:cover;
+}
+
+.capy-tag{
+    margin-top:10px;
+    font-size:16px;
+    color:#a35f73;
+    font-style:italic;
+}
+
+.capy-heart{
+    position:absolute;
+    top:-12px;
+    right:-10px;
+    background:#ffd9e4;
+    color:#c66b87;
+    border-radius:999px;
+    padding:8px 12px;
+    font-size:18px;
+    box-shadow:0 6px 12px #00000012;
+}
+
+.capy-mini-note{
+    background:#ffe7ee;
+    color:#9f6273;
+    padding:10px 16px;
+    border-radius:16px;
+    margin-top:10px;
+    font-size:15px;
+    box-shadow:0 5px 12px #00000010;
+}
+</style>
+<style>
+.present {
+    animation: flotar 3s ease-in-out infinite;
+    filter: drop-shadow(0 12px 15px #b8789025);
+    margin: 20px;
+}
+
+.present svg {
+    max-width: 100%;
+}
+
+#slide5 {
+    background: radial-gradient(
+        ellipse at center,
+        #fffaf1,
+        #f8dce5
+    );
+}
+
+#slide5 h1 {
+    font-family: Georgia, serif;
+    color: #a65f77;
+    font-style: italic;
+}
+.capy-foto-wrap{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin: 12px 0 24px 0;
+}
+
+.capy-foto{
+    position:relative;
+    background:#fffdf9;
+    padding:12px 12px 22px 12px;
+    border-radius:22px;
+    box-shadow:0 12px 26px #00000018;
+    transform:rotate(-3deg);
+    max-width:260px;
+}
+
+.capy-foto img{
+    width:100%;
+    max-width:230px;
+    display:block;
+    border-radius:18px;
+    object-fit:cover;
+}
+
+.capy-tag{
+    margin-top:10px;
+    font-size:16px;
+    color:#a35f73;
+    font-style:italic;
+}
+
+.capy-heart{
+    position:absolute;
+    top:-12px;
+    right:-10px;
+    background:#ffd9e4;
+    color:#c66b87;
+    border-radius:999px;
+    padding:8px 12px;
+    font-size:18px;
+    box-shadow:0 6px 12px #00000012;
+}
+
+.capy-mini-note{
+    background:#ffe7ee;
+    color:#9f6273;
+    padding:10px 16px;
+    border-radius:16px;
+    margin-top:10px;
+    font-size:15px;
+    box-shadow:0 5px 12px #00000010;
+}
+</style><style id="capy-design">
+.capy-card {
+    position: relative;
+    background: #fffdf8;
+    padding: 12px 12px 20px;
+    border-radius: 18px;
+    width: 230px;
+    max-width: 80vw;
+    margin: 25px auto;
+    box-shadow: 0 10px 30px #a65f7730;
+    transform: rotate(-4deg);
+}
+
+.capy-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.capy-text {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #965568;
+    margin-top: 12px;
+}
+
+.capy-heart {
+    position: absolute;
+    color: #d87b98;
+    font-size: 35px;
+    animation: floatingHeart 3s ease-in-out infinite;
+}
+
+.heart1 {
+    top: -20px;
+    left: -20px;
+}
+
+.heart2 {
+    top: 45px;
+    right: -30px;
+    animation-delay: .7s;
+}
+
+.heart3 {
+    bottom: 30px;
+    left: -25px;
+    animation-delay: 1.4s;
+}
+
+.capy-tape {
+    position: absolute;
+    width: 90px;
+    height: 27px;
+    background: #e7b5c5bb;
+    top: -13px;
+    left: 30%;
+    transform: rotate(5deg);
+}
+
+@keyframes floatingHeart {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(10deg);
+    }
+}
+
+#slide1 {
+    background: radial-gradient(
+        ellipse at center,
+        #fff9f2,
+        #ffe3ec
+    );
+}
+</style>
+<style id="capy-fix">
+
+.capy-card {
+    position: relative !important;
+    width: 240px !important;
+    padding: 10px 10px 18px !important;
+    background: #fffdf8 !important;
+    overflow: visible !important;
+    transform: rotate(-3deg);
+}
+
+.capy-card img {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 290px !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+    z-index: 1;
+}
+
+.capy-card .capy-heart {
+    position: absolute !important;
+    width: 25px !important;
+    height: 25px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 26px !important;
+    line-height: 25px !important;
+    color: #d87b98 !important;
+    z-index: 2;
+}
+
+.capy-card .heart1 {
+    top: -10px !important;
+    left: -22px !important;
+    right: auto !important;
+    bottom: auto !important;
+}
+
+.capy-card .heart2 {
+    top: 65px !important;
+    right: -28px !important;
+    left: auto !important;
+    bottom: auto !important;
+}
+
+.capy-card .heart3 {
+    bottom: 35px !important;
+    left: -28px !important;
+    top: auto !important;
+    right: auto !important;
+}
+
+.capy-card .capy-tape {
+    position: absolute !important;
+    width: 75px !important;
+    height: 23px !important;
+    top: -10px !important;
+    left: 34% !important;
+    border-radius: 2px !important;
+    background: #e7b5c5bb !important;
+    z-index: 3;
+}
+
+#slide1 h1 {
+    font-size: clamp(26px, 4vw, 42px);
+    margin: 15px 0;
+}
+
+#slide1 {
+    padding: 25px 15px;
+}
+
+</style>
+<style id="capy-mate-design">
+
+.capy-mate {
+    position: relative;
+    width: 220px;
+    max-width: 75vw;
+    background: #fffdf8;
+    padding: 10px 10px 15px;
+    margin: 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 22px #96556825;
+    animation: mateFloat 3s ease-in-out infinite;
+}
+
+.capy-mate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.capy-mate-text {
+    font-size: 16px;
+    font-style: italic;
+    color: #965568;
+    margin-top: 12px;
+}
+
+@keyframes mateFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-7px) rotate(2deg);
+    }
+}
+
+</style>
+<style id="recuerdos-design">
+
+#slide2 .album {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    width: 100%;
+}
+
+#slide2 .foto {
+    width: clamp(140px, 35vw, 340px);
+    background: #fffdf7;
+    padding: 12px 12px 20px;
+    position: relative;
+    box-shadow: 4px 10px 25px #96556830;
+}
+
+#slide2 .foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+#slide2 .foto::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 35%;
+    width: 30%;
+    height: 25px;
+    background: #e8b0c2aa;
+    transform: rotate(-5deg);
+    z-index: 2;
+}
+
+#slide2 .foto[data-foto="1"]::after {
+    content: "El comienzo de algo hermoso";
+    display: block;
+    padding-top: 15px;
+    font-style: italic;
+    font-size: 16px;
+    color: #965568;
+}
+
+#slide2 .foto[data-foto="2"]::after {
+    content: "Que lindo compartir mi vida con vos";
+    display: block;
+    padding-top: 15px;
+    font-style: italic;
+    font-size: 16px;
+    color: #965568;
+}
+
+</style>
+<style id="recuerdos3-design">
+
+#slide3 .album {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    width: 100%;
+}
+
+#slide3 .foto {
+    width: clamp(140px, 35vw, 340px);
+    background: #fffdf7;
+    padding: 12px 12px 20px;
+    position: relative;
+    box-shadow: 4px 10px 25px #96556830;
+}
+
+#slide3 .foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+#slide3 .foto::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 35%;
+    width: 30%;
+    height: 25px;
+    background: #e8b0c2aa;
+    transform: rotate(-5deg);
+    z-index: 2;
+}
+
+#slide3 .foto[data-foto="3"]::after {
+    content: "Una noche que siempre voy a recordar";
+    display: block;
+    padding-top: 15px;
+    font-style: italic;
+    font-size: 16px;
+    color: #965568;
+}
+
+#slide3 .foto[data-foto="4"]::after {
+    content: "Mi compañera de aventuras";
+    display: block;
+    padding-top: 15px;
+    font-style: italic;
+    font-size: 16px;
+    color: #965568;
+}
+
+.capy-programador {
+    position: relative;
+    width: 220px;
+    max-width: 75vw;
+    background: #fffdf8;
+    padding: 10px 10px 18px;
+    margin: 25px auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 22px #96556825;
+    animation: programadorFloat 3s ease-in-out infinite;
+}
+
+.capy-programador img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.capy-programador-text {
+    font-size: 16px;
+    font-style: italic;
+    color: #965568;
+    margin-top: 12px;
+}
+
+@keyframes programadorFloat {
+    0%,100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-7px) rotate(2deg);
+    }
+}
+
+</style>
+<style id="extra-foto">
+
+#slide3 .album {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+#slide3 .foto {
+    width: clamp(150px, 26vw, 290px);
+}
+
+#slide3 .foto:nth-child(3) {
+    transform: rotate(-4deg);
+    margin-top: 15px;
+}
+
+#slide3 .foto[data-foto="5"]::after {
+    content: "Otro recuerdo hermoso con vos";
+    display: block;
+    padding-top: 15px;
+    font-style: italic;
+    font-size: 16px;
+    color: #965568;
+}
+
+</style>
+<style id="final-love-design">
+
+#slide4, #slide5 {
+    background: radial-gradient(
+        ellipse at center,
+        #fffaf2,
+        #f9dce5
+    );
+    padding: 30px 20px;
+}
+
+#slide4 h1, #slide5 h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 20px 0;
+}
+
+.pencil-pista {
+    background: #fffdf8;
+    padding: 22px;
+    border-radius: 20px;
+    max-width: 480px;
+    margin: 20px auto;
+    box-shadow: 0 8px 25px #96556815;
+}
+
+.pencil-pista h2 {
+    font-size: 24px;
+    font-style: italic;
+    font-weight: normal;
+    margin: 5px;
+}
+
+.pencil-pista p {
+    margin-bottom: 5px;
+}
+
+#dibujo {
+    background: #fffdf9;
+    border: 2px dashed #d19aa8;
+    border-radius: 25px;
+    max-width: 95%;
+    touch-action: none;
+    box-shadow: 0 8px 25px #96556815;
+}
+
+.final-photo {
+    background: #fffdf8;
+    padding: 12px 12px 25px;
+    width: 290px;
+    max-width: 80vw;
+    margin: 25px auto;
+    border-radius: 15px;
+    transform: rotate(-3deg);
+    box-shadow: 0 12px 35px #96556830;
+}
+
+.final-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.final-photo h2 {
+    font-size: 23px;
+    font-style: italic;
+    font-weight: normal;
+}
+
+.final-letter {
+    background: #fffdf8;
+    padding: 30px;
+    max-width: 600px;
+    margin: 25px auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #96556815;
+}
+
+.final-letter p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.final-letter h2 {
+    font-size: 27px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.final-hearts {
+    font-size: 28px;
+    letter-spacing: 12px;
+    color: #d88da4;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+.final-signature {
+    font-style: italic;
+    font-size: 23px;
+    margin-top: 25px;
+}
+
+.confetti {
+    z-index: 9999;
+}
+
+</style>
+<style id="ipad-design">
+
+html, body {
+    width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+.slide {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    padding: 35px 20px;
+}
+
+button {
+    min-height: 48px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+@media (min-width: 768px) and (max-width: 1400px) {
+
+    h1 {
+        font-size: 44px;
+    }
+
+    p {
+        font-size: 22px;
+    }
+
+    .album {
+        width: 100%;
+        max-width: 1000px;
+        gap: 25px !important;
+    }
+
+    #slide2 .foto {
+        width: 36% !important;
+        max-width: 340px;
+    }
+
+    #slide3 .foto {
+        width: 28% !important;
+        max-width: 280px;
+    }
+
+    .capy-card {
+        max-width: 240px;
+    }
+
+    #dibujo {
+        width: 460px;
+        height: auto;
+        max-width: 90%;
+    }
+
+    .final-letter {
+        max-width: 680px;
+        padding: 35px;
+    }
+
+    .final-letter p {
+        font-size: 22px;
+        line-height: 1.8;
+    }
+
+    .final-photo {
+        width: 330px;
+    }
+
+    button {
+        font-size: 20px;
+        padding: 16px 35px;
+    }
+}
+
+@media (orientation: landscape) {
+
+    .slide {
+        padding-top: 30px;
+        padding-bottom: 40px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="slide active" id="slide1">
+<div class="capy-card">
+    <div class="capy-tape"></div>
+
+    <span class="capy-heart heart1">&#9825;</span>
+    <span class="capy-heart heart2">&#9825;</span>
+    <span class="capy-heart heart3">&#9825;</span>
+
+    <img src="bilder/capybara.webp"
+         alt="Capibara con una rosa">
+
+    <div class="capy-text">
+        Te traje una rosita, mi amor &#9825;
+    </div>
+</div>
+<small>HECHO CON MUCHO AMOR</small>
+
+    <h1>Solo para vos, mi amor</h1>
+
+    <p>
+        Tengo una pequeña sorpresa para vos.
+        Pero primero tenés que ingresar nuestro código secreto.
+    </p>
+
+    <input id="codigo" type="password"
+           inputmode="numeric" maxlength="4"
+           placeholder="••••">
+
+    <button onclick="entrar()">Abrir ♡</button>
+
+    <p id="error"></p>
+
+<details style="margin:15px;color:#965568;">
+    <summary style="cursor:pointer;font-size:16px;">
+        ¿Necesitás una pista?
+    </summary>
+
+    <div style="
+        background:#ffe2e9;
+        padding:20px;
+        border-radius:20px;
+        margin-top:15px;
+        max-width:350px;
+        font-style:italic;
+    ">
+        El día en que empezó nuestra historia juntos...
+        ¿Te acordás? ♡
+
+        <br><br>
+
+        <small>Día + mes</small>
+    </div>
+</details>
+
+    <div class="progreso">♥ ♡ ♡ ♡ ♡</div>
+
+</section>
+
+<section class="slide" id="slide2">
+
+    <h1>Nuestra pequeña historia</h1>
+
+    <div class="album">
+        <div class="foto" data-foto="1"></div>
+        <div class="foto" data-foto="2"></div>
+    </div>
+
+    <h2>Qué lindo coincidir con vos</h2>
+
+    <p>
+        Gracias por todos esos pequeños momentos
+        que hacen mis días más lindos.
+    </p>
+
+    <div class="capy-mate">
+    <img src="bilder/capybara2.webp"
+         alt="Capibara tomando mate">
+
+    <div class="capy-mate-text">
+        Un matecito con vos &#9825;
+    </div>
+</div>
+
+    <button onclick="mostrar(3)">Siguiente ♡</button>
+
+    <div class="progreso">♡ ♥ ♡ ♡ ♡</div>
+
+</section>
+
+<section class="slide" id="slide3">
+
+    <h1>Mis recuerdos favoritos</h1>
+
+    <div class="album">
+        <div class="foto" data-foto="3"></div>
+        <div class="foto" data-foto="4"></div>
+         <div class="foto" data-foto="5"></div>
+    </div>
+
+    <p>
+        Espero que sigamos creando muchos recuerdos
+        juntos y disfrutando de cada pequeño momento.
+    </p>
+
+    <div class="capy-programador">
+
+    <img src="bilder/capybara3.webp"
+         alt="Capibara programador">
+
+    <div class="capy-programador-text">
+        Programando una sorpresita para vos... &#9825;
+    </div>
+
+</div>
+
+    <div>
+        <button onclick="mostrar(2)">Atrás</button>
+        <button onclick="mostrar(4)">Siguiente ♡</button>
+    </div>
+
+    <div class="progreso">♡ ♡ ♥ ♡ ♡</div>
+
+</section>
+
+<section class="slide" id="slide4">
+
+    <div class="final-hearts">
+        &#9825; &#9825; &#9825;
+    </div>
+
+    <h1>Una última cosita, mi amor...</h1>
+
+    <p>
+        Para terminar esta pequeña sorpresa,
+        necesitás dibujar un corazón.
+    </p>
+
+    <canvas id="dibujo"
+            width="340"
+            height="260">
+    </canvas>
+
+    <div class="pencil-pista">
+
+        <h2>
+            Pero... ¿no te falta algo para dibujar?
+        </h2>
+
+        <p>
+            Mirá a tu lado, mi amor. &#9825;
+        </p>
+
+    </div>
+
+    <div>
+
+        <button onclick="borrar()">
+            Borrar
+        </button>
+
+        <button onclick="desbloquear()">
+            Terminar mi corazoncito &#9825;
+        </button>
+
+    </div>
+
+    <p id="aviso"></p>
+
+    <div class="progreso">
+        &#9825; &#9825; &#9825; &#9829; &#9825;
+    </div>
+
+</section>
+
+<section class="slide" id="slide5">
+
+    <div class="final-hearts">
+        &#9825; &#9829; &#9825;
+    </div>
+
+    <small>UN REGALITO HECHO CON MUCHO AMOR</small>
+
+    <h1>¡Feliz aniversario, mi amor!</h1>
+
+    <div class="final-photo">
+
+        <img src="bilder/regalo.webp"
+             alt="Tu Apple Pencil">
+
+        <h2>Tu nuevo Apple Pencil &#9825;</h2>
+
+    </div>
+
+    <div class="final-letter">
+
+    <h2>¡Feliz aniversario, mi amor!</h2>
+
+    <p>
+        Espero que te encante tu regalito,
+        que le saqués mucho provecho y que te
+        ayude de aquí en adelante con todos tus
+        estudios, tus metas y tus proyectos.
+    </p>
+
+    <p>
+        Sé que han sido semanas difíciles,
+        tanto para vos como para mí, pero espero
+        que sigamos superando juntos cada
+        dificultad y que nunca olvidemos lo lindo
+        que es compartir estos momentos.
+    </p>
+
+    <p>
+        Sé que siempre hago mucho misterio con
+        mis regalos y que me gusta hacerte esperar
+        un poquito, pero detrás de cada detalle
+        hay una intención muy simple: hacerte
+        la vida un poquito más fácil y más linda.
+    </p>
+
+    <p>
+        Quiero acompañarte, apoyarte y verte crecer,
+        porque una de las cosas más lindas de estar
+        en tu vida es poder apoyarte y ver esa
+        sonrisa tuya. De verdad, no hay nada mejor.
+    </p>
+
+    <p>
+        Gracias por cada momento que compartimos
+        y por todos los recuerdos que todavía
+        nos quedan por crear.
+    </p>
+
+    <div class="final-signature">
+        Te amo muchísimo, Luciana, mi hermosa. &#9825;
+    </div>
+
+    <p style="font-size:15px; opacity:.7;">
+        Con mucho amor, Mattias.
+    </p>
+
+</div>
+
+    <div class="final-hearts">
+        &#9825; &#9825; &#9825;
+    </div>
+
+    <small>09.04 &#9825;</small>
+
+    <div class="progreso">
+        &#9829; &#9829; &#9829; &#9829; &#9829;
+    </div>
+
+</section>
+
+<script>
+
+const PASSWORD = "0904";
+
+const capibara = `
+<svg width="190" height="145" viewBox="0 0 190 145">
+    <ellipse cx="85" cy="132" rx="70" ry="8" fill="#e4c2bd"/>
+    <ellipse cx="75" cy="95" rx="53" ry="34"
+             fill="#b88a60" stroke="#896347" stroke-width="2"/>
+    <rect x="40" y="112" width="20" height="22"
+          rx="9" fill="#a77951"/>
+    <rect x="100" y="112" width="20" height="22"
+          rx="9" fill="#a77951"/>
+    <circle cx="110" cy="40" r="13" fill="#99704c"/>
+    <circle cx="145" cy="40" r="11" fill="#99704c"/>
+    <rect x="85" y="40" width="78" height="65" rx="28"
+          fill="#cba078" stroke="#896347" stroke-width="2"/>
+    <ellipse cx="143" cy="79" rx="19" ry="16" fill="#dab68f"/>
+    <circle cx="115" cy="62" r="4" fill="#493528"/>
+    <ellipse cx="155" cy="72" rx="6" ry="4" fill="#493528"/>
+    <ellipse cx="111" cy="77" rx="8" ry="5" fill="#ecaaa8"/>
+    <path d="M140 87 Q148 93 155 85"
+          stroke="#79563e" fill="none" stroke-width="2"/>
+    <path d="M30 25 C5 0 0 30 30 48 C60 30 55 0 30 25"
+          fill="#e88ca5"/>
+    <path d="M120 35 Q92 8 100 35 Q105 49 120 35
+             Q150 8 143 35 Q140 48 120 35"
+          fill="#ed9bb6" stroke="#ba7087"/>
+    <circle cx="120" cy="35" r="6" fill="#d7809b"/>
+</svg>`;
+
+document.querySelectorAll(".capibara").forEach(e => {
+    e.innerHTML = capibara;
+});
+
+document.querySelectorAll("[data-foto]").forEach(e => {
+    const numero = e.dataset.foto;
+    const img = new Image();
+
+    img.onload = () => {
+        e.innerHTML = "";
+        e.appendChild(img);
+    };
+
+    img.onerror = () => {
+        e.innerHTML = `<div class="placeholder">♡ Foto ${numero}</div>`;
+    };
+
+    img.src = `bilder/${numero}.webp`;
+});
+
+function mostrar(n) {
+    document.querySelectorAll(".slide").forEach(e => {
+        e.classList.remove("active");
+    });
+
+    document.getElementById("slide" + n)
+        .classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+function entrar() {
+    if (document.getElementById("codigo").value === PASSWORD) {
+        mostrar(2);
+    } else {
+        document.getElementById("error").textContent =
+            "Intentá otra vez, mi amor ♡";
+    }
+}
+
+document.getElementById("codigo").addEventListener("keydown", e => {
+    if (e.key === "Enter") entrar();
+});
+
+const canvas = document.getElementById("dibujo");
+const ctx = canvas.getContext("2d");
+
+let dibujando = false;
+let distancia = 0;
+let anterior = null;
+
+function posicion(e) {
+    const r = canvas.getBoundingClientRect();
+
+    return {
+        x: (e.clientX - r.left) * canvas.width / r.width,
+        y: (e.clientY - r.top) * canvas.height / r.height
+    };
+}
+
+canvas.onpointerdown = e => {
+    dibujando = true;
+    anterior = posicion(e);
+    canvas.setPointerCapture(e.pointerId);
+};
+
+canvas.onpointermove = e => {
+    if (!dibujando) return;
+
+    const actual = posicion(e);
+
+    ctx.strokeStyle = "#ca7890";
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(anterior.x, anterior.y);
+    ctx.lineTo(actual.x, actual.y);
+    ctx.stroke();
+
+    distancia += Math.hypot(
+        actual.x - anterior.x,
+        actual.y - anterior.y
+    );
+
+    anterior = actual;
+};
+
+canvas.onpointerup = () => dibujando = false;
+canvas.onpointercancel = () => dibujando = false;
+
+function borrar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    distancia = 0;
+
+    ctx.strokeStyle = "#e9bac6";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 6]);
+
+    ctx.beginPath();
+    ctx.moveTo(170, 215);
+    ctx.bezierCurveTo(-10, 90, 80, -10, 170, 80);
+    ctx.bezierCurveTo(260, -10, 350, 90, 170, 215);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+}
+
+borrar();
+
+function desbloquear() {
+    if (distancia < 250) {
+        document.getElementById("aviso").textContent =
+            "Terminá tu corazoncito ♡";
+        return;
+    }
+
+    mostrar(5);
+
+    const colores = [
+        "#e891ae",
+        "#f6ce86",
+        "#d9b5e9",
+        "#a9cbb2",
+        "#f4b9b9"
+    ];
+
+    for (let i = 0; i < 180; i++) {
+        const papel = document.createElement("div");
+
+        papel.className = "confetti";
+        papel.style.left = Math.random() * 100 + "vw";
+        papel.style.width = "10px";
+        papel.style.height = "15px";
+        papel.style.background = colores[i % colores.length];
+        papel.style.animationDelay = Math.random() * 1.5 + "s";
+
+        document.body.appendChild(papel);
+
+        setTimeout(() => papel.remove(), 6000);
+    }
+}
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
